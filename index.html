@@ -1,466 +1,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="favicon3.png">
+<title>GronnFalk - Public Instances</title>
+<meta name="description" content="Public GronnFalk search engine instances.">
 
-  <link rel="icon" type="image/png" href="favicon3.png">
+<style>
+* {
+  box-sizing: border-box;
+}
 
-  <title>GronnFalk Instances</title>
-  <meta name="description" content="A list of public GronnFalk search instances.">
+body {
+  margin: 0;
+  background: #d6d6d6;
+  color: #222;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+header {
+  background: #eeeeee;
+  border-bottom: 2px solid #999;
+  padding: 12px 20px;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f4f7f4;
-      color: #172017;
-    }
+.header-content {
+  max-width: 950px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
-    header {
-      background: #ffffff;
-      border-bottom: 1px solid #dfe6df;
-      padding: 22px 30px;
-    }
-
-    .header-content {
-      max-width: 1100px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .logo {
-  width: 100px;
-  height: 100px;
+.logo {
+  width: 65px;
+  height: 65px;
   object-fit: contain;
 }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 28px;
-    }
+.brand h1 {
+  margin: 0;
+  font-size: 27px;
+  color: #287b35;
+}
 
-    .brand p {
-      margin: 3px 0 0;
-      color: #687268;
-      font-size: 14px;
-    }
+.brand p {
+  margin: 3px 0 0;
+  color: #555;
+}
 
-    main {
-      max-width: 1100px;
-      margin: 45px auto;
-      padding: 0 20px;
-    }
+main {
+  max-width: 950px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
 
-    .hero {
-      text-align: center;
-      margin-bottom: 40px;
-    }
+.intro {
+  margin-bottom: 20px;
+}
 
-    .hero h2 {
-      font-size: 38px;
-      margin: 0 0 10px;
-    }
+.intro h2 {
+  font-size: 23px;
+  margin: 0 0 8px;
+}
 
-    .hero p {
-      color: #687268;
-      font-size: 17px;
-      margin: 0;
-    }
+.intro p {
+  margin: 0;
+  line-height: 1.5;
+}
 
-    .instance-count {
-      display: inline-block;
-      margin-top: 18px;
-      padding: 8px 14px;
-      border-radius: 20px;
-      background: #e4f4e5;
-      color: #237a32;
-      font-size: 14px;
-      font-weight: bold;
-    }
+.instances {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
 
-    .instances {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 22px;
-    }
+.instance {
+  background: #eeeeee;
+  border: 1px solid #999;
+  padding: 12px;
+}
 
-    .instance {
-      background: #ffffff;
-      border: 1px solid #dfe6df;
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
+.instance h3 {
+  font-size: 17px;
+  margin: 0 0 8px;
+  color: #246d30;
+}
 
-    .instance:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-    }
+.instance .address {
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
 
-    .instance-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 15px;
-    }
+a {
+  color: #0000cc;
+}
 
-    .instance-header h3 {
-      margin: 0;
-      font-size: 18px;
-      word-break: break-word;
-    }
+a:hover {
+  color: #cc0000;
+}
 
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      font-size: 13px;
-      font-weight: bold;
-      color: #237a32;
-    }
+.status {
+  color: #26752f;
+  font-weight: bold;
+}
 
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #36a344;
-    }
+.info {
+  border-top: 1px solid #bbb;
+  padding-top: 8px;
+  line-height: 1.8;
+}
 
-    .url {
-      background: #f1f4f1;
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 13px;
-      color: #596259;
-      word-break: break-all;
-      margin-bottom: 20px;
-    }
+.info span {
+  display: inline-block;
+  margin-right: 12px;
+}
 
-    .details {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
+footer {
+  max-width: 950px;
+  margin: 30px auto 0;
+  padding: 15px;
+  border-top: 1px solid #999;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.8;
+}
 
-    .detail {
-      background: #f7f9f7;
-      border-radius: 9px;
-      padding: 12px;
-    }
-
-    .detail-label {
-      display: block;
-      color: #788078;
-      font-size: 12px;
-      margin-bottom: 4px;
-    }
-
-    .detail-value {
-      font-size: 15px;
-      font-weight: bold;
-    }
-
-    .visit {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      background: #39a844;
-      color: white;
-      padding: 11px 15px;
-      border-radius: 9px;
-      font-weight: bold;
-      transition: background 0.2s ease;
-    }
-
-    .visit:hover {
-      background: #2f8e39;
-    }
-
-    footer {
-      text-align: center;
-      color: #788078;
-      font-size: 13px;
-      padding: 35px 20px;
-      margin-top: 30px;
-    }
-
-    footer a {
-      color: #2f8e39;
-      text-decoration: none;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        padding: 18px;
-      }
-
-      .hero h2 {
-        font-size: 30px;
-      }
-
-      .instances {
-        grid-template-columns: 1fr;
-      }
-
-      .instance-header {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-    }
-  </style>
+@media (max-width: 650px) {
+  .instances {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
+<header>
   <div class="header-content">
-    <img src="gronnfalk1.png" alt="GronnFalk logo" class="logo">
-
+    <img src="gronnfalk1.png" alt="GronnFalk" class="logo">
     <div class="brand">
       <h1>GronnFalk</h1>
-      <p>Instances</p>
+      <p>Public search instances</p>
     </div>
   </div>
 </header>
 
-  <main>
+<main>
 
- <section class="hero">
-  <h2>GronnFalk Instances</h2>
-  <p>Public instances of the GronnFalk search engine.</p>
+  <div class="intro">
+    <h2>GronnFalk Instances</h2>
+    <p>
+      Here are some public instances of GronnFalk.
+      You can use any of the links below to visit a search instance.
+    </p>
+    <p>Currently listed: 5 instances.</p>
+  </div>
 
-  <span class="instance-count">
-    5 instances
-  </span>
-</section>
+  <section class="instances">
 
-<section class="instances">
-
-  <!-- Instance 1 -->
-  <article class="instance">
-    <div class="instance-header">
+    <div class="instance">
       <h3>GronnFalk</h3>
-      <span class="status">
-        <span class="status-dot"></span>
-        Online
-      </span>
-    </div>
-
-    <div class="url">
-      https://liamprosser77.github.io/gronnfalk/
-    </div>
-
-    <div class="details">
-      <div class="detail">
-        <span class="detail-label">Response Time</span>
-        <span class="detail-value">~1.23 sec</span>
-      </div>
-      <div class="detail">
-        <span class="detail-label">JSON</span>
-        <span class="detail-value">Yes</span>
-      </div>
-      <div class="detail">
-        <span class="detail-label">Uptime</span>
-        <span class="detail-value">100%</span>
-      </div>
-      <div class="detail">
-        <span class="detail-label">Version</span>
-        <span class="detail-value">v0.6.4</span>
-      </div>
-    </div>
-
-    <a href="https://liamprosser77.github.io/gronnfalk/"
-       target="_blank" rel="noopener noreferrer" class="visit">
-      Visit Instance
-    </a>
-  </article>
-
-  <!-- Instance 2 -->
-  <article class="instance">
-    <div class="instance-header">
-      <h3>GronnFalk Space</h3>
-      <span class="status">
-        <span class="status-dot"></span>
-        Online
-      </span>
-    </div>
-
-    <div class="url">
-      https://gronnfalk-space.onrender.com/index.html
-    </div>
-
-    <div class="details">
-      <div class="detail">
-        <span class="detail-label">Response Time</span>
-        <span class="detail-value">~4 sec</span>
-      </div>
-      <div class="detail">
-        <span class="detail-label">JSON</span>
-        <span class="detail-value">Yes</span>
-      </div>
-      <div class="detail">
-        <span class="detail-label">Uptime</span>
-        <span class="detail-value">70%</span>
-      </div>
-      <div class="detail">
-        <span class="detail-label">Version</span>
-        <span class="detail-value">v0.6.4</span>
-      </div>
-    </div>
-
-    <a href="https://gronnfalk-space.onrender.com/index.html"
-       target="_blank" rel="noopener noreferrer" class="visit">
-      Visit Instance
-    </a>
-  </article>
-
-  <!-- Instance 3 -->
-  <article class="instance">
-    <div class="instance-header">
-      <h3>Mathwork Gronn</h3>
-      <span class="status">
-        <span class="status-dot"></span>
-        Online
-      </span>
-    </div>
-
-    <div class="url">
-      https://mathwork-gronn.onrender.com/
-    </div>
-
-    <div class="details">
-      <div class="detail">
-        <span class="detail-label">Response Time</span>
-        <span class="detail-value">~1 sec</span>
-      </div>
-      <div class="detail">
-        <span class="detail-label">JSON</span>
-        <span class="detail-value">No</span>
-      </div>
-      <div class="detail">
-        <span class="detail-label">Uptime</span>
-        <span class="detail-value">100%</span>
-      </div>
-      <div class="detail">
-        <span class="detail-label">Version</span>
-        <span class="detail-value">v0.6.4</span>
-      </div>
-    </div>
-
-    <a href="https://mathwork-gronn.onrender.com/"
-       target="_blank" rel="noopener noreferrer" class="visit">
-      Visit Instance
-    </a>
-  </article>
-
-  <!-- Instance 4 -->
-<article class="instance">
-  <div class="instance-header">
-    <h3>ZelyonyySokol</h3>
-    <span class="status">
-      <span class="status-dot"></span>
-      Online
-    </span>
-  </div>
-
-  <div class="url">
-    https://zelyonyysokol.onrender.com/
-  </div>
-
-  <div class="details">
-    <div class="detail">
-      <span class="detail-label">Response Time</span>
-      <span class="detail-value">2 sec</span>
-    </div>
-    <div class="detail">
-      <span class="detail-label">JSON</span>
-      <span class="detail-value">No</span>
-    </div>
-    <div class="detail">
-      <span class="detail-label">Uptime</span>
-      <span class="detail-value">100%</span>
-    </div>
-    <div class="detail">
-      <span class="detail-label">Version</span>
-      <span class="detail-value">v0.6.4</span>
-    </div>
-  </div>
-
-  <a href="https://zelyonyysokol.onrender.com/"
-     target="_blank" rel="noopener noreferrer" class="visit">
-    Visit Instance
-  </a>
-</article>
-
-  <article class="instance">
-    <div class="instance-header">
-      <h3>AMC search</h3>
-      <span class="status">
-        <span class="status-dot"></span>
-        Online
-      </span>
-    </div>
-
-    <div class="url">
-     https://amc-search.onrender.com/
-    </div>
-
-    <div class="details">
-      <div class="detail">
-        <span class="detail-label">Response Time</span>
-        <span class="detail-value">~2 sec</span>
-      </div>
-      <div class="detail">
-        <span class="detail-label">JSON</span>
-        <span class="detail-value">No</span>
-      </div>
-      <div class="detail">
-        <span class="detail-label">Uptime</span>
-        <span class="detail-value">100%</span>
-      </div>
-      <div class="detail">
-        <span class="detail-label">Version</span>
-        <span class="detail-value">v0.6.4</span>
-      </div>
-    </div>
-
-    <a href="https://amc-search.onrender.com/"
-       target="_blank" rel="noopener noreferrer" class="visit">
-      Visit Instance
-    </a>
-        </article>
-
-</section>
+      <div class="address">
+        <a href="https://liamprosser77.github.io/gronnfalk/" target="_blank" rel="noopener noreferrer">
+          liamprosser77.github.io/gronnfalk
         </a>
+      </div>
+      <p class="status">Online</p>
+      <div class="info">
+        <span>Response: ~1.23 sec</span>
+        <span>JSON: Yes</span><br>
+        <span>Uptime: 100%</span>
+        <span>Version: v0.6.6</span>
+      </div>
+    </div>
 
-      </article>
+    <div class="instance">
+      <h3>GronnFalk Space</h3>
+      <div class="address">
+        <a href="https://gronnfalk-space.onrender.com/index.html" target="_blank" rel="noopener noreferrer">
+          gronnfalk-space.onrender.com
+        </a>
+      </div>
+      <p class="status">Online</p>
+      <div class="info">
+        <span>Response: ~4 sec</span>
+        <span>JSON: Yes</span><br>
+        <span>Uptime: 70%</span>
+        <span>Version: v0.6.6</span>
+      </div>
+    </div>
 
-    </section>
+    <div class="instance">
+      <h3>Mathwork Gronn</h3>
+      <div class="address">
+        <a href="https://mathwork-gronn.onrender.com/" target="_blank" rel="noopener noreferrer">
+          mathwork-gronn.onrender.com
+        </a>
+      </div>
+      <p class="status">Online</p>
+      <div class="info">
+        <span>Response: ~1 sec</span>
+        <span>JSON: No</span><br>
+        <span>Uptime: 100%</span>
+        <span>Version: v0.6.6</span>
+      </div>
+    </div>
 
-  </main>
+    <div class="instance">
+      <h3>ZelyonyySokol</h3>
+      <div class="address">
+        <a href="https://zelyonyysokol.onrender.com/" target="_blank" rel="noopener noreferrer">
+          zelyonyysokol.onrender.com
+        </a>
+      </div>
+      <p class="status">Online</p>
+      <div class="info">
+        <span>Response: 2 sec</span>
+        <span>JSON: No</span><br>
+        <span>Uptime: 100%</span>
+        <span>Version: v0.6.5</span>
+      </div>
+    </div>
 
-  <footer>
-    GronnFalk Instances · Open source search engine
-    <br><br>
-    <a
-      href="https://github.com/LiamProsser77/gronnfalk"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      GronnFalk v0.6.4
-    </a>
-  </footer>
+    <div class="instance">
+      <h3>AMC Search</h3>
+      <div class="address">
+        <a href="https://amc-search.onrender.com/" target="_blank" rel="noopener noreferrer">
+          amc-search.onrender.com
+        </a>
+      </div>
+      <p class="status">Online</p>
+      <div class="info">
+        <span>Response: ~2 sec</span>
+        <span>JSON: No</span><br>
+        <span>Uptime: 100%</span>
+        <span>Version: v0.6.5</span>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  GronnFalk public instances<br>
+  <a href="https://github.com/LiamProsser77/gronnfalk" target="_blank" rel="noopener noreferrer">
+    GronnFalk on GitHub
+  </a>
+  &nbsp;|&nbsp; v0.6.6
+</footer>
 
 </body>
 </html>
