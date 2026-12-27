@@ -69,6 +69,13 @@
       <td>100%</td>
       <td>Online - GronnFalk v0.6.5</td>
     </tr>
+  <td><a href="https://gronnfalk.segfault.eu.cc">Segfault's GronnFalk</a></td>
+      <td>~2 sec</td>
+      <td>No</td>
+      <td>100%</td>
+      <td>Online - GronnFalk v0.6.6</td>
+    </tr>
+  </td>
   </tbody>
   </tbody>
 </table>
