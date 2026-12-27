@@ -73,7 +73,7 @@
       <td>~2 sec</td>
       <td>No</td>
       <td>100%</td>
-      <td>Online - GronnFalk v0.6.6</td>
+      <td>Online - GronnFalk v0.6.7</td>
     </tr>
   </td>
   </tbody>
